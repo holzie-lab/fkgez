@@ -1,4 +1,4 @@
-# Çanakkale Gezi Rehberi — MVP
+# FK Gezi — MVP
 
 Mobil öncelikli, GitHub Pages üzerinde yayınlanabilen PWA gezi rehberi prototipi.
 
