@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#102a43" />
+  <meta name="description" content="Çanakkale, Gelibolu ve Bozcaada için mobil gezi rehberi." />
+  <title>Çanakkale Gezi</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3yn1WP8xOlwq8SkbK6u7K3A1w8+Y=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Ana sayfa">
+        <img src="assets/icon-192.png" alt="" />
+        <span><strong>Çanakkale</strong><small>Gezi Rehberi</small></span>
+      </a>
+      <div class="top-actions">
+        <button id="langButton" class="icon-btn" aria-label="Dili değiştir">EN</button>
+        <button id="installButton" class="install-btn" hidden>Uygulamayı yükle</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section id="homeView" class="view active" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="eyebrow">Tarihin izinde, Ege'nin kıyısında</span>
+            <h1 id="home-title">Çanakkale'yi kendi rotanla keşfet.</h1>
+            <p>Şehitlikler, adalar, antik kentler ve şehir merkezindeki en güzel duraklar tek rehberde.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-action="open-route" data-route-id="gelibolu-1gun">Rotayı başlat</button>
+              <button class="glass-btn" data-nav="map">Haritayı aç</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Yer, rota veya kategori ara" autocomplete="off" />
+          </label>
+          <div id="searchResults" class="search-results" hidden></div>
+        </div>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div><span class="eyebrow dark">Keşfet</span><h2>Kategoriler</h2></div>
+          </div>
+          <div id="categoryGrid" class="category-grid"></div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div><span class="eyebrow dark">Bugün için</span><h2>Öne çıkan rotalar</h2></div>
+            <button class="text-btn" data-nav="routes">Tümünü gör →</button>
+          </div>
+          <div id="featuredRoutes" class="horizontal-scroll"></div>
+        </section>
+
+        <section class="content-section nearby-section">
+          <div class="section-heading">
+            <div><span class="eyebrow dark">Yakınında</span><h2>Popüler duraklar</h2></div>
+            <button id="nearMeButton" class="text-btn">Konumumu kullan</button>
+          </div>
+          <div id="popularPlaces" class="place-list"></div>
+        </section>
+      </section>
+
+      <section id="routesView" class="view" aria-labelledby="routes-title">
+        <div class="page-intro">
+          <span class="eyebrow dark">Hazır planlar</span>
+          <h1 id="routes-title">Gezi rotaları</h1>
+          <p>Süreni ve ilgi alanını seç, durakları sırayla gez.</p>
+        </div>
+        <div class="filter-row" id="routeFilters">
+          <button class="chip active" data-filter="all">Tümü</button>
+          <button class="chip" data-filter="history">Tarih</button>
+          <button class="chip" data-filter="island">Ada</button>
+          <button class="chip" data-filter="city">Şehir</button>
+          <button class="chip" data-filter="nature">Doğa</button>
+        </div>
+        <div id="routeGrid" class="route-grid"></div>
+      </section>
+
+      <section id="mapView" class="view map-view" aria-labelledby="map-title">
+        <div class="map-toolbar">
+          <div><span class="eyebrow dark">Canlı keşif</span><h1 id="map-title">Harita</h1></div>
+          <button id="locateButton" class="round-action" aria-label="Konumumu göster">◎</button>
+        </div>
+        <div id="map" aria-label="Çanakkale gezi haritası"></div>
+        <div class="map-legend">
+          <span><i class="legend-dot history"></i>Tarih</span>
+          <span><i class="legend-dot island"></i>Ada</span>
+          <span><i class="legend-dot city"></i>Şehir</span>
+          <span><i class="legend-dot nature"></i>Doğa</span>
+        </div>
+      </section>
+
+      <section id="favoritesView" class="view" aria-labelledby="favorites-title">
+        <div class="page-intro">
+          <span class="eyebrow dark">Kişisel listen</span>
+          <h1 id="favorites-title">Favorilerim</h1>
+          <p>Kaydettiğin yerler burada görünür.</p>
+        </div>
+        <div id="favoriteList" class="place-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Ana menü">
+      <button class="nav-item active" data-nav="home"><span>⌂</span><small>Ana Sayfa</small></button>
+      <button class="nav-item" data-nav="routes"><span>↝</span><small>Rotalar</small></button>
+      <button class="nav-item" data-nav="map"><span>⌖</span><small>Harita</small></button>
+      <button class="nav-item" data-nav="favorites"><span>♡</span><small>Favoriler</small></button>
+    </nav>
+  </div>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <button id="closeDialog" class="dialog-close" aria-label="Kapat">×</button>
+    <div id="detailContent"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
